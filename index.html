@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For Simran 🌻</title>
+<style>
+  :root{
+    --yellow:#ffd23f;
+    --deep-yellow:#f5b700;
+    --sun-brown:#7a4f1d;
+    --soft-green:#8bc34a;
+    --ink:#4a3b1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Comic Sans MS','Chalkboard SE','Segoe UI',system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 20% 15%, #fff6d6 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, #ffe9b3 0%, transparent 45%),
+      linear-gradient(160deg,#fffdf4 0%,#fff2c9 55%,#ffe39a 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* floating background sunflowers */
+  .bg-flowers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .bg-flowers span{position:absolute;opacity:.3;animation:drift linear infinite;}
+  @keyframes drift{
+    0%{transform:translateY(110vh) rotate(0deg);}
+    100%{transform:translateY(-15vh) rotate(360deg);}
+  }
+
+  .scene{
+    position:relative;z-index:2;
+    min-height:100vh;min-height:100dvh;width:100%;
+    display:none;
+    flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px 16px;
+  }
+  .scene.active{display:flex;animation:fadeIn .9s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+  h1{font-size:clamp(1.9rem,7vw,3.6rem);color:var(--sun-brown);text-shadow:2px 2px 0 #fff3bf;line-height:1.15;}
+  .sub{font-size:clamp(1rem,4vw,1.4rem);color:#8a6d2f;margin-top:12px;max-width:620px;}
+
+  /* ---------- Scene 1: the doodle ---------- */
+  .stage{width:min(700px,100%);margin-top:18px;}
+  .stage svg{width:100%;height:auto;display:block;}
+
+  /* the guy: dragged along in jerky tugs, stumbling twice, then arriving beside her */
+  .guyMove{animation:guyMove 5s ease-in-out forwards;}
+  @keyframes guyMove{
+    0%{transform:translateX(-260px);}
+    15%{transform:translateX(-120px);}
+    22%{transform:translateX(-60px);}
+    30%{transform:translateX(-15px);}
+    36%{transform:translateX(5px);}
+    44%{transform:translateX(55px);}
+    52%{transform:translateX(82px);}
+    58%{transform:translateX(95px);}
+    66%{transform:translateX(140px);}
+    80%{transform:translateX(176px);}
+    92%{transform:translateX(192px);}
+    100%{transform:translateX(196px);}
+  }
+  .guyTilt{transform-box:fill-box;transform-origin:50% 100%;animation:guyTilt 5s ease-in-out forwards;}
+  @keyframes guyTilt{
+    0%{transform:rotate(10deg);}
+    20%{transform:rotate(14deg);}
+    29%{transform:rotate(34deg) translateY(5px);}
+    34%{transform:rotate(2deg);}
+    44%{transform:rotate(16deg);}
+    52%{transform:rotate(12deg);}
+    58%{transform:rotate(32deg) translateY(5px);}
+    63%{transform:rotate(-6deg);}
+    72%{transform:rotate(14deg);}
+    86%{transform:rotate(12deg);}
+    94%{transform:rotate(-4deg);}
+    100%{transform:rotate(0deg);}
+  }
+  .flail{transform-box:fill-box;transform-origin:100% 100%;animation:flail .35s ease-in-out 13 alternate;}
+  @keyframes flail{from{transform:rotate(-30deg);}to{transform:rotate(22deg);}}
+
+  .dogMove{animation:dogMove 5s ease-in-out forwards;}
+  @keyframes dogMove{
+    0%{transform:translateX(-240px);}
+    15%{transform:translateX(-100px);}
+    22%{transform:translateX(-30px);}
+    30%{transform:translateX(10px);}
+    42%{transform:translateX(80px);}
+    55%{transform:translateX(130px);}
+    66%{transform:translateX(175px);}
+    84%{transform:translateX(208px);}
+    100%{transform:translateX(212px);}
+  }
+
+  .hop{animation:hop .3s ease-in-out 14;}
+  @keyframes hop{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+
+  .legA,.legB,.pawA,.pawB{transform-box:fill-box;transform-origin:50% 0%;}
+  .legA{animation:swingA .3s linear 15;}
+  .legB{animation:swingB .3s linear 15;}
+  .pawA{animation:swingA .26s linear 16;}
+  .pawB{animation:swingB .26s linear 16;}
+  @keyframes swingA{0%,100%{transform:rotate(0);}25%{transform:rotate(28deg);}75%{transform:rotate(-28deg);}}
+  @keyframes swingB{0%,100%{transform:rotate(0);}25%{transform:rotate(-28deg);}75%{transform:rotate(28deg);}}
+
+  .tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag .22s ease-in-out infinite alternate;}
+  @keyframes wag{from{transform:rotate(-14deg);}to{transform:rotate(14deg);}}
+  .ears{transform-box:fill-box;transform-origin:100% 0%;animation:flap .26s ease-in-out 16 alternate;}
+  @keyframes flap{from{transform:rotate(-6deg);}to{transform:rotate(10deg);}}
+
+  /* "!!" pops when he trips */
+  .oops{opacity:0;transform-box:fill-box;transform-origin:center;}
+  .o1{animation:oops1 5s linear forwards;}
+  .o2{animation:oops2 5s linear forwards;}
+  @keyframes oops1{0%,25%{opacity:0;transform:scale(.4);}29%{opacity:1;transform:scale(1.2);}35%{opacity:1;transform:scale(1);}40%,100%{opacity:0;}}
+  @keyframes oops2{0%,52%{opacity:0;transform:scale(.4);}56%{opacity:1;transform:scale(1.2);}62%{opacity:1;transform:scale(1);}67%,100%{opacity:0;}}
+  .skid{opacity:0;}
+  .s1{animation:oops1 5s linear forwards;}
+  .s2{animation:oops2 5s linear forwards;}
+
+  /* her reaction when he arrives */
+  .girl{transform-box:fill-box;transform-origin:50% 100%;animation:herHop .5s ease 5s 2;}
+  @keyframes herHop{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+  .float-heart{opacity:0;transform-box:fill-box;transform-origin:center;}
+  .h1{animation:heartUp 1.8s ease-out 5.0s forwards;}
+  .h2{animation:heartUp 1.8s ease-out 5.3s forwards;}
+  .h3{animation:heartUp 1.8s ease-out 5.6s forwards;}
+  @keyframes heartUp{
+    0%{opacity:0;transform:translateY(8px) scale(.3);}
+    30%{opacity:1;transform:translateY(-4px) scale(1.15);}
+    100%{opacity:1;transform:translateY(-14px) scale(1);}
+  }
+  .blink{transform-box:fill-box;transform-origin:center;animation:blink 3.6s infinite;}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.1);}}
+
+  .next-btn{
+    margin-top:28px;border:none;cursor:pointer;
+    background:var(--yellow);color:var(--sun-brown);
+    font-weight:bold;font-family:inherit;
+    font-size:clamp(1rem,4vw,1.15rem);padding:14px 30px;border-radius:40px;
+    box-shadow:0 6px 0 var(--deep-yellow);
+    transition:transform .15s,box-shadow .15s;
+    opacity:0;animation:popIn .5s ease 6.2s forwards;
+  }
+  .next-btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--deep-yellow);}
+  @keyframes popIn{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+
+  /* ---------- Scene 2: the ask ---------- */
+  .big-sun{font-size:clamp(3.2rem,14vw,4.5rem);animation:spinWobble 6s ease-in-out infinite;}
+  @keyframes spinWobble{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+
+  .btn-row{margin-top:36px;display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:70px;}
+  .yes-btn,.no-btn{
+    border:none;cursor:pointer;font-family:inherit;font-weight:bold;
+    font-size:clamp(1.05rem,4.5vw,1.25rem);padding:15px 34px;border-radius:40px;
+    touch-action:manipulation;
+  }
+  .yes-btn{background:var(--soft-green);color:#fff;box-shadow:0 6px 0 #6a9c34;transition:transform .2s;}
+  .no-btn{background:#fff;color:#c98a8a;box-shadow:0 6px 0 #e8c7c7;transition:left .25s ease,top .25s ease;white-space:nowrap;}
+  .no-btn.loose{position:fixed;z-index:20;}
+
+  /* ---------- Scene 3: the yes ---------- */
+  #scene3{z-index:10;}
+  #scene3 .note{
+    background:rgba(255,255,255,.9);backdrop-filter:blur(3px);
+    box-shadow:0 10px 40px rgba(122,79,29,.25);
+    border:3px dashed var(--deep-yellow);border-radius:24px;
+    padding:24px 22px;max-width:560px;width:100%;margin-top:20px;
+    font-size:clamp(1rem,4vw,1.15rem);color:#6a531f;line-height:1.6;
+  }
+  .tell-btn{
+    position:relative;z-index:9;display:inline-block;margin-top:22px;text-decoration:none;
+    background:#25d366;color:#fff;font-weight:bold;font-size:clamp(1.05rem,4.5vw,1.2rem);
+    padding:15px 30px;border-radius:40px;box-shadow:0 6px 0 #1a9e4b;
+    animation:popIn .5s ease 1.5s both, pulse 1.6s ease-in-out 2.2s infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+  .signoff{margin-top:16px;font-size:1.25rem;color:var(--sun-brown);}
+
+  .confetti{position:fixed;top:-60px;z-index:5;pointer-events:none;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(112vh) rotate(540deg);opacity:.95;}}
+
+  .bloom{position:fixed;z-index:4;pointer-events:none;transform:scale(0);animation:bloomIn .6s cubic-bezier(.34,1.56,.64,1) forwards, sway 3.5s ease-in-out infinite;}
+  @keyframes bloomIn{to{transform:scale(1) rotate(var(--r,0deg));}}
+  @keyframes sway{0%,100%{rotate:-5deg;}50%{rotate:5deg;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-flowers span{animation:none;display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-flowers" id="bgFlowers"></div>
+
+<!-- SCENE 1 -->
+<section class="scene active" id="scene1">
+  <h1>Hey Simran 🌻</h1>
+  <p class="sub">someone's dog knew exactly where to take him...</p>
+
+  <div class="stage">
+    <svg id="doodle" viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cute doodle: a boy holding a sunflower gets dragged, stumbling, by his excited dog until he ends up right next to a girl in a yellow dress">
+      <!-- ground -->
+      <path d="M-20 172 Q40 166 100 172 T220 172 T340 172 T460 172" stroke="#8bc34a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M150 172 q2 -8 4 0 M240 172 q2 -7 4 0 M420 172 q2 -8 4 0" stroke="#8bc34a" stroke-width="2" fill="none" opacity=".6"/>
+
+      <!-- sunflowers on the left where the journey starts -->
+      <path d="M22 172 Q20 142 24 120" stroke="#6a9c34" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M23 150 q10 -6 14 2 q-8 4 -14 -2" fill="#8bc34a"/>
+      <g transform="translate(24 114) scale(1)"><g fill="#ffd23f" stroke="#e8a91c" stroke-width="1"><ellipse rx="4" ry="9" transform="rotate(0) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(45) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(90) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(135) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(180) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(225) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(270) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(315) translate(0 -9)"/></g><circle r="7" fill="#7a4f1d"/></g>
+      <path d="M8 172 Q7 156 9 146" stroke="#6a9c34" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <g transform="translate(9 142) scale(0.7)"><g fill="#ffd23f" stroke="#e8a91c" stroke-width="1"><ellipse rx="4" ry="9" transform="rotate(0) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(60) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(120) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(180) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(240) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(300) translate(0 -9)"/></g><circle r="7" fill="#7a4f1d"/></g>
+
+      <!-- leash (drawn live between his hand and the collar) -->
+      <path id="leash" d="" stroke="#c0392b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+      <!-- ===== HIM ===== -->
+      <g class="guyMove">
+        <g class="hop">
+          <!-- skid dust when he trips -->
+          <g fill="#e8d2a0">
+            <circle class="skid s1" cx="60" cy="168" r="6"/><circle class="skid s1" cx="46" cy="166" r="4"/>
+            <circle class="skid s2" cx="60" cy="168" r="6"/><circle class="skid s2" cx="46" cy="166" r="4"/>
+          </g>
+          <g class="guyTilt">
+            <!-- legs -->
+            <g class="legA"><path d="M65 140 L65 162" stroke="#5b6b9a" stroke-width="8" stroke-linecap="round"/><ellipse cx="67" cy="165" rx="7" ry="4" fill="#3b3b3b"/></g>
+            <g class="legB"><path d="M76 140 L76 162" stroke="#4d5c8a" stroke-width="8" stroke-linecap="round"/><ellipse cx="78" cy="165" rx="7" ry="4" fill="#333"/></g>
+            <!-- hoodie -->
+            <rect x="52" y="106" width="36" height="38" rx="15" fill="#ffcf4a" stroke="#e8a91c" stroke-width="1.5"/>
+            <path d="M62 112 L62 124 M78 112 L78 124" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+            <!-- arm stretched forward, holding the leash -->
+            <path d="M84 116 Q94 116 100 111" stroke="#ffcf4a" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <circle id="hand" cx="101" cy="111" r="4.5" fill="#ffe0c2"/>
+            <!-- other arm flailing, still protecting the sunflower -->
+            <g class="flail">
+              <path d="M56 118 Q46 116 44 106" stroke="#ffcf4a" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path d="M44 104 L42 84" stroke="#6a9c34" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M43 96 q-8 -3 -10 3 q6 2 10 -3" fill="#8bc34a"/>
+              <circle cx="44" cy="105" r="4.5" fill="#ffe0c2"/>
+              <g transform="translate(42 78) scale(0.85)"><g fill="#ffd23f" stroke="#e8a91c" stroke-width="1.2"><ellipse rx="4" ry="9" transform="rotate(0) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(45) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(90) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(135) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(180) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(225) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(270) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(315) translate(0 -9)"/></g><circle r="7" fill="#7a4f1d"/></g>
+            </g>
+            <!-- neck + head -->
+            <rect x="66" y="98" width="8" height="10" rx="3" fill="#ffe0c2"/>
+            <circle cx="70" cy="80" r="25" fill="#ffe0c2"/>
+            <circle cx="45.5" cy="84" r="4.5" fill="#ffd2b0"/>
+            <path d="M45 80 Q44 54 70 54 Q96 54 95 78 Q88 66 76 68 Q80 62 72 60 Q66 70 52 70 Q47 74 45 80 Z" fill="#3b2a1a"/>
+            <path d="M70 55 Q78 46 86 52" stroke="#3b2a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <g class="blink">
+              <ellipse cx="66" cy="84" rx="3.6" ry="4.4" fill="#2b1c08"/>
+              <ellipse cx="83" cy="84" rx="3.6" ry="4.4" fill="#2b1c08"/>
+              <circle cx="67.2" cy="82.5" r="1.4" fill="#fff"/>
+              <circle cx="84.2" cy="82.5" r="1.4" fill="#fff"/>
+            </g>
+            <ellipse cx="59" cy="93" rx="4.5" ry="2.8" fill="#ffa3b1" opacity=".75"/>
+            <ellipse cx="90" cy="93" rx="4.5" ry="2.8" fill="#ffa3b1" opacity=".75"/>
+            <path d="M70 94 Q75 101 80 94 Z" fill="#c0645a"/>
+          </g>
+          <!-- "!!" when he trips -->
+          <g font-family="Comic Sans MS, Chalkboard SE, sans-serif" font-weight="bold" font-size="18" fill="#e0533f">
+            <text class="oops o1" x="96" y="56">!!</text>
+            <text class="oops o2" x="96" y="56">!!</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- ===== DOG (dashes past her) ===== -->
+      <g class="dogMove">
+        <g class="hop">
+          <g class="tail"><path d="M147 136 Q138 124 144 114" stroke="#d99a5b" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+          <g class="pawA"><path d="M156 148 L154 164" stroke="#d99a5b" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="pawB"><path d="M166 150 L166 165" stroke="#c98a4b" stroke-width="7" stroke-linecap="round"/></g>
+          <ellipse cx="170" cy="138" rx="25" ry="16" fill="#f0c088"/>
+          <ellipse cx="172" cy="144" rx="14" ry="8" fill="#fbe3c2"/>
+          <g class="pawB"><path d="M182 148 L186 164" stroke="#d99a5b" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="pawA"><path d="M190 146 L194 162" stroke="#c98a4b" stroke-width="7" stroke-linecap="round"/></g>
+          <path d="M186 128 Q192 136 200 134" stroke="#c0392b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle id="collar" cx="190" cy="132" r="2.6" fill="#ffd23f"/>
+          <circle cx="200" cy="118" r="17" fill="#f0c088"/>
+          <ellipse cx="210" cy="124" rx="9" ry="7" fill="#fbe3c2"/>
+          <g class="ears"><path d="M190 106 Q176 104 178 122 Q186 120 192 112 Z" fill="#c98a4b"/></g>
+          <path d="M199 114 Q203 110 207 114" stroke="#2b1c08" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="217" cy="120" rx="3.6" ry="2.8" fill="#2b1c08"/>
+          <path d="M210 127 Q214 130 218 126" stroke="#2b1c08" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M212 128 Q212 137 216 137 Q219 136 217 128 Z" fill="#ff7a93"/>
+          <ellipse cx="203" cy="122" rx="3.5" ry="2" fill="#ffa3b1" opacity=".6"/>
+        </g>
+      </g>
+
+      <!-- ===== HER (unlabeled, drawn in front so the dog runs behind her) ===== -->
+      <g class="girl">
+        <path d="M304 84 Q302 128 312 134 L348 134 Q358 128 356 84 Z" fill="#3a2414"/>
+        <path d="M323 152 L323 168 M337 152 L337 168" stroke="#ffd9bd" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="321" cy="170" rx="5" ry="3" fill="#e07a7a"/>
+        <ellipse cx="339" cy="170" rx="5" ry="3" fill="#e07a7a"/>
+        <path d="M318 110 L342 110 L356 156 Q330 162 304 156 Z" fill="#ffd23f" stroke="#e8a91c" stroke-width="1.5" stroke-linejoin="round"/>
+        <g fill="#fff" opacity=".85">
+          <circle cx="318" cy="140" r="1.8"/><circle cx="332" cy="128" r="1.8"/><circle cx="344" cy="146" r="1.8"/><circle cx="326" cy="150" r="1.8"/>
+        </g>
+        <path d="M304 156 Q330 162 356 156" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+        <path d="M320 116 Q308 112 310 98" stroke="#ffd9bd" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M340 116 Q352 112 350 98" stroke="#ffd9bd" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="326" y="102" width="8" height="10" rx="3" fill="#ffd9bd"/>
+        <circle cx="330" cy="82" r="25" fill="#ffe3c8"/>
+        <path d="M305 82 Q304 56 330 56 Q356 56 355 82 Q348 70 338 68 Q332 76 318 72 Q310 74 305 82 Z" fill="#3a2414"/>
+        <g transform="translate(350 64) scale(0.55)"><g fill="#ffd23f" stroke="#e8a91c" stroke-width="1.5"><ellipse rx="4" ry="9" transform="rotate(0) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(60) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(120) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(180) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(240) translate(0 -9)"/><ellipse rx="4" ry="9" transform="rotate(300) translate(0 -9)"/></g><circle r="7" fill="#7a4f1d"/></g>
+        <g class="blink">
+          <ellipse cx="320" cy="86" rx="3.6" ry="4.6" fill="#2b1c08"/>
+          <ellipse cx="337" cy="86" rx="3.6" ry="4.6" fill="#2b1c08"/>
+          <circle cx="319" cy="84.5" r="1.4" fill="#fff"/>
+          <circle cx="336" cy="84.5" r="1.4" fill="#fff"/>
+        </g>
+        <path d="M316.6 86 l-3.4 -1.6 M340.4 86 l3.4 -1.6" stroke="#2b1c08" stroke-width="1.4" stroke-linecap="round"/>
+        <ellipse cx="314" cy="95" rx="4.5" ry="2.8" fill="#ffa3b1" opacity=".75"/>
+        <ellipse cx="344" cy="95" rx="4.5" ry="2.8" fill="#ffa3b1" opacity=".75"/>
+        <path d="M325 96 Q329 101 333 96" stroke="#c0645a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- hearts when he reaches her -->
+      <g fill="#ff7a93">
+        <path class="float-heart h1" d="M292 52 c-3 -6 -11 -4 -10 2 c1 5 10 10 10 10 s9 -5 10 -10 c1 -6 -7 -8 -10 -2z"/>
+        <path class="float-heart h2" d="M312 38 c-2.5 -5 -9 -3.4 -8.4 1.7 c.8 4.2 8.4 8.4 8.4 8.4 s7.6 -4.2 8.4 -8.4 c.6 -5 -5.9 -6.7 -8.4 -1.7z" fill="#ffb3c1"/>
+        <path class="float-heart h3" d="M346 46 c-2 -4 -7.5 -2.8 -7 1.4 c.7 3.5 7 7 7 7 s6.3 -3.5 7 -7 c.5 -4.2 -5 -5.6 -7 -1.4z"/>
+      </g>
+    </svg>
+  </div>
+
+  <button class="next-btn" onclick="go(2)">aww, he made it... 🐾</button>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="scene2">
+  <div class="big-sun">🌻</div>
+  <h1 style="margin-top:10px">Simran,<br>will you go out with me?</h1>
+  <p class="sub">(it took a whole sunflower field's worth of courage to ask)</p>
+  <div class="btn-row" id="btnRow">
+    <button class="yes-btn" id="yesBtn" onclick="go(3)">Yes! 💛</button>
+    <button class="no-btn" id="noBtn">No</button>
+  </div>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="scene3">
+  <div class="big-sun">🌻🌻🌻</div>
+  <h1 style="margin-top:14px">She said YES!! 💛</h1>
+  <div class="note">
+    Simran, you're my favourite person and my favourite kind of sunny day.
+    Thank you for saying yes. I promise to bring you sunflowers and make you laugh
+    every single chance I get. 🌻
+    <div class="signoff">— forever yours, Shub</div>
+  </div>
+  <a class="tell-btn" id="tellBtn" target="_blank" rel="noopener">Tell Shub you said yes 💛</a>
+</section>
+
+<script>
+  // background flowers
+  const bg=document.getElementById('bgFlowers');
+  const petals=['🌻','🌼','💛','🌻','✨'];
+  const bgCount=window.innerWidth<600?10:16;
+  for(let i=0;i<bgCount;i++){
+    const s=document.createElement('span');
+    s.textContent=petals[i%petals.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(10+Math.random()*12)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    s.style.fontSize=(1.2+Math.random()*1.6)+'rem';
+    bg.appendChild(s);
+  }
+
+  // leash follows his hand and the dog's collar, sagging when slack and pulling tight when tugged
+  const doodle=document.getElementById('doodle');
+  const leash=document.getElementById('leash');
+  const hand=document.getElementById('hand');
+  const collar=document.getElementById('collar');
+  function svgPt(el,cx,cy){
+    const pt=doodle.createSVGPoint(); pt.x=cx; pt.y=cy;
+    return pt.matrixTransform(el.getScreenCTM()).matrixTransform(doodle.getScreenCTM().inverse());
+  }
+  function drawLeash(){
+    if(document.getElementById('scene1').classList.contains('active')){
+      try{
+        const a=svgPt(hand,+hand.getAttribute('cx'),+hand.getAttribute('cy'));
+        const b=svgPt(collar,+collar.getAttribute('cx'),+collar.getAttribute('cy'));
+        const d=Math.hypot(b.x-a.x,b.y-a.y);
+        const sag=Math.max(2,(95-d)*0.45);
+        leash.setAttribute('d',`M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${((a.x+b.x)/2).toFixed(1)} ${(Math.max(a.y,b.y)+sag).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+      }catch(e){}
+      requestAnimationFrame(drawLeash);
+    }
+  }
+  requestAnimationFrame(drawLeash);
+
+  function go(n){
+    document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+    document.getElementById('scene'+n).classList.add('active');
+    window.scrollTo(0,0);
+    if(n===3){ noBtn.style.display='none'; rain(); }
+  }
+
+  // runaway No button: jumps to a random spot that always stays on screen
+  const noBtn=document.getElementById('noBtn');
+  const yesBtn=document.getElementById('yesBtn');
+  const texts=['No','are you sure?','really? 🥺','think again!','pleaaase 💛','sunflowers for you?','last chance!','my heart... 💔'];
+  let i=0;
+  function dodge(e){
+    if(e) e.preventDefault();
+    i=(i+1)%texts.length;
+    noBtn.textContent=texts[i];
+    if(!noBtn.classList.contains('loose')){
+      const r=noBtn.getBoundingClientRect();
+      noBtn.classList.add('loose');
+      noBtn.style.left=r.left+'px';
+      noBtn.style.top=r.top+'px';
+      noBtn.offsetWidth;
+    }
+    const w=noBtn.offsetWidth, h=noBtn.offsetHeight, pad=12;
+    const y=yesBtn.getBoundingClientRect();
+    let x,t,tries=0;
+    do{
+      x=pad+Math.random()*Math.max(1,window.innerWidth-w-pad*2);
+      t=pad+Math.random()*Math.max(1,window.innerHeight-h-pad*2);
+      tries++;
+    }while(tries<20 && x<y.right+10 && x+w>y.left-10 && t<y.bottom+10 && t+h>y.top-10);
+    noBtn.style.left=x+'px';
+    noBtn.style.top=t+'px';
+    yesBtn.style.transform='scale('+(1+Math.min(i*0.07,0.45))+')';
+  }
+  noBtn.addEventListener('mouseenter',()=>dodge());
+  noBtn.addEventListener('click',dodge);
+  noBtn.addEventListener('touchstart',dodge,{passive:false});
+
+  // WhatsApp message to Shub. Put his number (country code, no + or spaces) in SHUB_NUMBER to send straight to him.
+  const SHUB_NUMBER='';
+  const msg='Shub!! I said YES 🌻💛 Let\'s go out!';
+  document.getElementById('tellBtn').href='https://wa.me/'+SHUB_NUMBER+'?text='+encodeURIComponent(msg);
+
+  // sunflower rain + a whole field blooming in to fill the screen
+  function rain(){
+    const small=window.innerWidth<600;
+    const emojis=['🌻','💛','🌼','✨','🌻','🌻'];
+    setInterval(()=>{
+      for(let k=0;k<(small?6:10);k++){
+        const c=document.createElement('div');
+        c.className='confetti';
+        c.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        c.style.left=Math.random()*100+'vw';
+        c.style.animationDuration=(2.2+Math.random()*2.8)+'s';
+        c.style.fontSize=(1.2+Math.random()*(small?1.6:2.2))+'rem';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5200);
+      }
+    },170);
+
+    let n=0;
+    const total=small?60:90;
+    const fill=setInterval(()=>{
+      for(let k=0;k<6 && n<total;k++,n++){
+        const b=document.createElement('div');
+        b.className='bloom';
+        b.textContent='🌻';
+        b.style.left=(Math.random()*96-2)+'vw';
+        b.style.top=(40+Math.random()*58)+'vh';
+        const size=(small?1.4:1.6)+Math.random()*(small?2.6:3.4);
+        b.style.fontSize=size+'rem';
+        b.style.setProperty('--r',(Math.random()*30-15)+'deg');
+        b.style.animationDelay=(Math.random()*0.2)+'s, '+(Math.random()*2)+'s';
+        b.style.zIndex=Math.round(size);
+        document.body.appendChild(b);
+      }
+      if(n>=total) clearInterval(fill);
+    },90);
+  }
+</script>
+</body>
+</html>
